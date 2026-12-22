@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône au trait de Cockpit (dessinée pour le projet) : manette. Teinte posée à l'exécution. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M7.5,7 H16.5 A5.5,5.5 0 0,1 22,12.5 V13.5 A4,4 0 0,1 18,17.5 C16.6,17.5 15.9,16.6 15.2,15.5 H8.8 C8.1,16.6 7.4,17.5 6,17.5 A4,4 0 0,1 2,13.5 V12.5 A5.5,5.5 0 0,1 7.5,7 Z"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M6,11.5 H9 M7.5,10 V13" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" android:strokeLineCap="round" />
+    <path android:pathData="M15.5,10.4 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 M17.9,12.6 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" android:fillColor="#FFFFFFFF" />
+</vector>

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Compagnon";
+"CFBundleName" = "Cockpit Compagnon";
+"NomComplet" = "Cockpit Compagnon";
+"NSLocalNetworkUsageDescription" = "Pour trouver le boîtier Cockpit sur son Wi-Fi et recevoir le son en direct, sans données mobiles.";

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Companion";
+"CFBundleName" = "Cockpit Companion";
+"NomComplet" = "Cockpit Companion";
+"NSLocalNetworkUsageDescription" = "To find the Cockpit box on its Wi-Fi and receive its sound directly, without mobile data.";

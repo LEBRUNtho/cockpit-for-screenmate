@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône au trait de Cockpit (dessinée pour le projet). Teinte posée à l'exécution. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Quatre carrés arrondis 2 × 2, pleins : icône d'appli de Cockpit (bouton de la barre Tesla). -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M5.5,3.5 h3.5 a2,2 0 0 1 2,2 v3.5 a2,2 0 0 1 -2,2 h-3.5 a2,2 0 0 1 -2,-2 v-3.5 a2,2 0 0 1 2,-2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M15,3.5 h3.5 a2,2 0 0 1 2,2 v3.5 a2,2 0 0 1 -2,2 h-3.5 a2,2 0 0 1 -2,-2 v-3.5 a2,2 0 0 1 2,-2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M5.5,13 h3.5 a2,2 0 0 1 2,2 v3.5 a2,2 0 0 1 -2,2 h-3.5 a2,2 0 0 1 -2,-2 v-3.5 a2,2 0 0 1 2,-2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M15,13 h3.5 a2,2 0 0 1 2,2 v3.5 a2,2 0 0 1 -2,2 h-3.5 a2,2 0 0 1 -2,-2 v-3.5 a2,2 0 0 1 2,-2 Z" />
+</vector>

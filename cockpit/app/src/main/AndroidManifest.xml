@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- adbd local 127.0.0.1 + canal de l'assistant -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- Pastille « Cockpit » posée sur l'accueil Android pour en revenir (accordée par l'assistant, appops). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Raccourcis ⚙ : accueil Android d'origine et réglages du Screenmate, ouverts sur l'écran réel. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <package android:name="co.screenmate.settings" />
+        <package android:name="com.android.launcher3" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_cockpit"
+        android:label="Cockpit"
+        android:theme="@style/Cockpit"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:resizeableActivity="false"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density"
+            android:windowSoftInputMode="adjustNothing">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Rôle « écran d'accueil ». DÉSACTIVÉ par défaut : tant qu'il l'est, Android ne propose jamais
+            Cockpit comme lanceur et l'accueil d'origine reste seul candidat. À activer plus tard, avec
+            l'accord de l'utilisateur :  pm enable io.github.lebruntho.cockpit/.Accueil
+        -->
+        <activity-alias
+            android:name=".Accueil"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+            Écouteur de notifications : non exporté (le système s'y lie quand même, comme dans l'exemple
+            de la documentation Android) et protégé par BIND_NOTIFICATION_LISTENER_SERVICE ; autorisé par
+            l'assistant root (cmd notification allow_listener), sans passer par les réglages Android.
+        -->
+        <service
+            android:name=".notif.NotifListener"
+            android:exported="false"
+            android:label="Cockpit"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Prête la surface de la zone d'applis à l'assistant root (uid 0 uniquement, vérifié dans call()). -->
+        <provider
+            android:name=".pane.PaneProvider"
+            android:authorities="io.github.lebruntho.cockpit.pane"
+            android:exported="false" />
+    </application>
+</manifest>

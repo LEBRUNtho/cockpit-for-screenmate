@@ -1,0 +1,162 @@
+# Projet Xcode généré par xcodegen (`xcodegen generate`, fait automatiquement par build.sh).
+# Ne pas modifier Enceinte.xcodeproj à la main : il est régénéré.
+
+name: Enceinte
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    # (Les noms par langue sont dans App/Traductions et Tuiles/Traductions, InfoPlist.strings.)
+    # ===== NOM AFFICHÉ ET IDENTIFIANT : LE SEUL ENDROIT À MODIFIER =====
+    # APP_DISPLAY_NAME : sous l'icône de l'écran d'accueil (court, iOS coupe vers 11-12 caractères).
+    # APP_NOM_COMPLET  : partout ailleurs (titres, lecture en cours, Raccourcis).
+    APP_DISPLAY_NAME: Companion
+    APP_NOM_COMPLET: Cockpit Companion
+    PRODUCT_BUNDLE_IDENTIFIER: io.github.lebruntho.companion
+    # ====================================================================
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    DEVELOPMENT_TEAM: ""
+
+packages:
+  EnceinteCore:
+    path: EnceinteCore
+
+targets:
+  Enceinte:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+      - App/Traductions
+      - Traductions
+      - Commun
+      - App/Ressources/Assets.xcassets
+    dependencies:
+      - package: EnceinteCore
+      - target: Partage
+      - target: Tuiles
+    settings:
+      base:
+        PRODUCT_NAME: Enceinte
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: NO
+        CODE_SIGN_STYLE: Manual
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Ressources/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleName: $(APP_NOM_COMPLET)
+        NomComplet: $(APP_NOM_COMPLET)
+        # Siri et Raccourcis comprennent aussi le nom long.
+        INAlternativeAppNames:
+          - INAlternativeAppName: $(APP_NOM_COMPLET)
+        # Recherche du boîtier sur son Wi-Fi (il s'annonce en AirPlay pendant une session CarPlay).
+        NSBonjourServices: ["_airplay._tcp"]
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Lecture en arrière-plan (iPhone verrouillé).
+        UIBackgroundModes: [audio]
+        # Demandé par iOS dès qu'on joint une adresse du réseau local (Wi-Fi du boîtier, 192.168.x…).
+        NSLocalNetworkUsageDescription: "To find the Cockpit box on its Wi-Fi and receive its sound directly, without mobile data."
+        # Tout le réseau passe par Network.framework, qui n'est pas soumis à ATS : aucune exception
+        # n'est nécessaire, même en HTTP clair vers 100.x. NSAllowsLocalNetworking est gardé pour le
+        # jour où un appel URLSession serait ajouté vers un nom .local ou non qualifié.
+        # Le service média du boîtier est en HTTP simple, sur une adresse IP (Wi-Fi du boîtier ou Tailscale).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+
+  # « Lire sur Cockpit » dans la feuille de partage (YouTube, Safari…). Sans groupe d'applis (absent du
+  # profil de signature) : l'extension parle directement au boîtier.
+  Partage:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Partage/Sources
+      - Partage/Traductions
+      - Traductions
+    dependencies:
+      - package: EnceinteCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.lebruntho.companion.partage
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        SWIFT_STRICT_CONCURRENCY: minimal
+        SKIP_INSTALL: YES
+    info:
+      path: Partage/Info.plist
+      properties:
+        CFBundleDisplayName: Play on Cockpit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        NSLocalNetworkUsageDescription: "To send the link to the Cockpit box on its Wi-Fi."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PartageViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+
+  # Widgets (écran d'accueil, écran verrouillé) et commandes du centre de contrôle.
+  Tuiles:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Tuiles/Sources
+      - Tuiles/Traductions
+      - Traductions
+      - Commun
+      - App/Ressources/Assets.xcassets
+    dependencies:
+      - package: EnceinteCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.lebruntho.companion.tuiles
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        SWIFT_STRICT_CONCURRENCY: minimal
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: ""
+    info:
+      path: Tuiles/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_NOM_COMPLET)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        NSLocalNetworkUsageDescription: "To read the Cockpit box's status on its Wi-Fi."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

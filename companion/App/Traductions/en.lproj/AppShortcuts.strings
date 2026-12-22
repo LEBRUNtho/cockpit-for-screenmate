@@ -1,0 +1,17 @@
+"Allume ${applicationName}" = "Turn on ${applicationName}";
+"Arrêter ${applicationName}" = "Stop ${applicationName}";
+"Avance ${applicationName}" = "Skip forward on ${applicationName}";
+"Basculer ${applicationName}" = "Toggle ${applicationName}";
+"Coupe ${applicationName}" = "Cut ${applicationName}";
+"Démarrer ${applicationName}" = "Start ${applicationName}";
+"Éteins ${applicationName}" = "Turn off ${applicationName}";
+"Lance ${applicationName}" = "Launch ${applicationName}";
+"Lecture sur ${applicationName}" = "Play on ${applicationName}";
+"Lire un lien sur ${applicationName}" = "Play a link on ${applicationName}";
+"Mets ${applicationName} en pause" = "Put ${applicationName} on pause";
+"Pause sur ${applicationName}" = "Pause ${applicationName}";
+"Précédent sur ${applicationName}" = "Previous on ${applicationName}";
+"Qu'est-ce que joue ${applicationName}" = "What is ${applicationName} playing";
+"Qu'est-ce qui joue sur ${applicationName}" = "What's playing on ${applicationName}";
+"Recule ${applicationName}" = "Skip back on ${applicationName}";
+"Suivant sur ${applicationName}" = "Next on ${applicationName}";

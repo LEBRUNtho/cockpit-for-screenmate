@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône au trait de Cockpit (dessinée pour le projet ; ic_phone : tracé « call » de Material Icons, Apache 2.0). Teinte posée à l'exécution. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M18.69,9.93 L21.07,10.44 L21.07,13.56 L18.69,14.07 L18.19,15.27 L19.51,17.31 L17.31,19.51 L15.27,18.19 L14.07,18.69 L13.56,21.07 L10.44,21.07 L9.93,18.69 L8.73,18.19 L6.69,19.51 L4.49,17.31 L5.81,15.27 L5.31,14.07 L2.93,13.56 L2.93,10.44 L5.31,9.93 L5.81,8.73 L4.49,6.69 L6.69,4.49 L8.73,5.81 L9.93,5.31 L10.44,2.93 L13.56,2.93 L14.07,5.31 L15.27,5.81 L17.31,4.49 L19.51,6.69 L18.19,8.73 Z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M12,8.8 A3.2,3.2 0 1,1 11.99,8.8 Z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>
